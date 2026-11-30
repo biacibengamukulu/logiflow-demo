@@ -297,7 +297,7 @@ function verifyDeliveryCode(id){
 function confirmDemoDelivery(id,i){
  const sh=shipmentData.find(x=>x.id===id),p=plannedTrips()[id],d=currentDemoDriver(),trips=startedTrips(),trip=trips[id],receiver=document.getElementById('delivery-receiver')?.value.trim(),proof=document.getElementById('delivery-proof')?.checked;
  if(previewRole!=='driver'||!d||!p||p.driverId!==d.id||!sh||!trip?.startedAt||trip.completedAt||demoJourneys()[id]?.status!=='arrived')return;
- const enteredPin=(document.getElementById('delivery-pin')?.value||'').trim();if(!/^\\d{6}$/.test(enteredPin)||!verifyDemoPin(id,i,enteredPin))return alert('Invalid demo recipient PIN (maximum five wrong attempts). Delivery blocked.');
+ const enteredPin=(document.getElementById('delivery-pin')?.value||'').trim();if(!/^\d{6}$/.test(enteredPin)||!verifyDemoPin(id,i,enteredPin))return alert('Invalid demo recipient PIN (maximum five wrong attempts). Delivery blocked.');
  if(!receiver||!proof)return alert('Receiver name and physical handover declaration are required.');
  if(!confirm('Record delivery of '+parcelName(sh,i)+' to '+receiver+'?'))return;
  const all=deliveryRecords();all[id]||={};if(all[id][i])return alert('Parcel already delivered');
