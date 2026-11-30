@@ -37,6 +37,6 @@ jobs:
           assert.ok(html.includes("panel?.querySelectorAll('.custody-check')"));
           assert.ok(html.includes("panel?.querySelector('.custody-discrepancy')"));
           assert.ok(html.includes('Completed trip history'));
-          assert.ok(html.includes('Warehouse must confirm handover'));
+          assert.ok(html.includes('warehouse handover required.'));
           console.log('Demo smoke checks passed');
           NODE
